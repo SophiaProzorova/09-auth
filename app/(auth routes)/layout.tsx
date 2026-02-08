@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -13,6 +13,7 @@ const PublicLayout = ({ children }: Props) => {
 
     useEffect(() => {
         router.refresh();
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setLoading(false);
     }, [router]);
     
