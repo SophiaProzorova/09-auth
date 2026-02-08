@@ -52,7 +52,7 @@ function NotesClient({ tag }: Props) {
       </header>
       {isModalOpen && (
         <Modal onClose={closeModal}>
-          <NoteForm onClose={closeModal} />
+          <NoteForm />
         </Modal>
       )}
       {notes?.length > 0 && <NoteList notes={notes} />}

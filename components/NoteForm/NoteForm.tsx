@@ -11,33 +11,31 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import { Schema } from "./FormSchema";
 
 import css from "./NoteForm.module.css";
-
-export interface NoteFormProps {
-    onClose: () => void;
-    categories?: { id: string; name: string }[];
-}
+import { useRouter } from "next/navigation";
 
 const initialValues: NoteFormValues = {
     title: "",           
     content: "",
-    tag: "Todo",
+    tag: NOTE_CATEGORIES[0].name,
 }
 
-const NoteForm = (props: NoteFormProps) => {
+const NoteForm = () => {
     const fieldId = useId();
     const queryClient = useQueryClient();
-    const categories = props.categories ?? NOTE_CATEGORIES;
+    const categories = NOTE_CATEGORIES;
+    const router = useRouter();
 
     const addNewNoteMutation = useMutation({
         mutationFn: async ({...note}: NoteFormValues) => createNote(note),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ['note']});
-            props.onClose();
+            router.push('/notes/filter/all');
         },
         onError(error) {
             toast.error(error.message)
         },
     })
+    const handleCancel = () => router.push('/notes/filter/all');
 
     return (
         <Formik 
@@ -77,7 +75,7 @@ const NoteForm = (props: NoteFormProps) => {
                 </div>
 
                 <div className={css.actions}>
-                    <button type="button" className={css.cancelButton} onClick={props.onClose}>
+                    <button type="button" className={css.cancelButton} onClick={handleCancel}>
                         Cancel
                     </button>
                     <button
