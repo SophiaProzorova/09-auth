@@ -1,5 +1,6 @@
-import Modal from "./Modal";
+import NotePreviewClient from "./NotePreview.client";
 import { fetchNoteById } from "@/lib/api/serverApi";
+import { HydrationBoundary, QueryClient, dehydrate } from "@tanstack/react-query";
 
 type Props = {
     params: Promise<{ id: string }>;
@@ -7,13 +8,17 @@ type Props = {
 
 const NotePreview = async ({ params }: Props) =>  {
     const { id } = await params;
-    const note = await fetchNoteById(id);
+    const queryClient = new QueryClient();
+
+    await queryClient.prefetchQuery({
+        queryKey: ["note", id],
+        queryFn: () => fetchNoteById(id),
+    });
 
     return (
-        <Modal>
-            <h2>{note.title}</h2>
-            <p>{note.content}</p>
-        </Modal>
+        <HydrationBoundary state={dehydrate(queryClient)}>
+            <NotePreviewClient id={id} />
+        </HydrationBoundary>
     )
 };
 

@@ -38,7 +38,7 @@ export async function proxy(request: NextRequest) {
         // Якщо сесія все ще активна:
         // для публічного маршруту — виконуємо редірект на головну.
         if (isPublicRoute) {
-          return NextResponse.redirect(new URL('/profile', request.url), {
+          return NextResponse.redirect(new URL('/', request.url), {
             headers: {
               Cookie: cookieStore.toString(),
             },
@@ -69,7 +69,7 @@ export async function proxy(request: NextRequest) {
   // Якщо accessToken існує:
   // публічний маршрут — виконуємо редірект на головну
   if (isPublicRoute) {
-    return NextResponse.redirect(new URL('/profile', request.url));
+    return NextResponse.redirect(new URL('/', request.url));
   }
   // приватний маршрут — дозволяємо доступ
   if (isPrivateRoute) {

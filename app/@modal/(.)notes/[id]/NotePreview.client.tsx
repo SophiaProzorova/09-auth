@@ -1,5 +1,6 @@
-"use client"
+"use client";
 
+import Modal from "@/components/Modal/Modal";
 import { fetchNoteById } from "@/lib/api/clientApi";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
@@ -22,15 +23,17 @@ const NotePreviewClient = ({ id }: Props) => {
   const formattedDate = note.createdAt ? `Created at: ${note.createdAt}` : "";
 
   return (
-    <div>
-      <button type="button" onClick={() => router.back()}>
-        Close
-      </button>
-      <h2>{note.title}</h2>
-      <p>{note.tag}</p>
-      <p>{note.content}</p>
-      {formattedDate && <p>{formattedDate}</p>}
-    </div>
+    <Modal onClose={() => router.back()}>
+      <div>
+        <button type="button" onClick={() => router.back()}>
+          Close
+        </button>
+        <h2>{note.title}</h2>
+        <p>{note.tag}</p>
+        <p>{note.content}</p>
+        {formattedDate && <p>{formattedDate}</p>}
+      </div>
+    </Modal>
   );
 };
 

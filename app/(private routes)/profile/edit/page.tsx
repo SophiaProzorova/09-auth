@@ -4,10 +4,12 @@ import Image from "next/image";
 import { getMe, updateMe } from "@/lib/api/clientApi";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useAuthStore } from "@/lib/store/authStore";
 import css from "./ProfileEdit.module.css";
 
 const EditProfile = () => {
     const router = useRouter();
+    const setUser = useAuthStore((state) => state.setUser);
     const [username, setUsername] = useState("");
     const [email, setEmail] = useState("");
     const [avatar, setAvatar] = useState("");
@@ -27,7 +29,8 @@ const EditProfile = () => {
     const handleSaveUser = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         try {
-            await updateMe({ username });
+            const updatedUser = await updateMe({ username });
+            setUser(updatedUser);
             router.push("/profile");
         } catch (error){
             console.error('Oops, some error:', error);
@@ -65,7 +68,7 @@ const EditProfile = () => {
                         />
                     </div>
 
-                    <p>Email: {email || "user_email@example.com"}</p>
+                    <p>Email: {email}</p>
 
                     <div className={css.actions}>
                         <button type="submit" className={css.saveButton}>
